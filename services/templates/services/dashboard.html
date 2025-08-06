@@ -1,0 +1,120 @@
+{% extends 'services/base.html' %}
+
+{% block title %}لوحة التحكم - دليل خدمات مدينة قارة{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1>لوحة التحكم</h1>
+                <p class="text-muted">مرحباً {{ user.username }}، إدارة خدماتك من هنا</p>
+            </div>
+            <a href="{% url 'services:add_service' %}" class="btn btn-primary">
+                ➕ إضافة خدمة جديدة
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <h2>{{ user_services|length }}</h2>
+                <p class="mb-0">إجمالي الخدمات</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h2>{{ user_services|length|add:"-1"|add:"1" }}</h2>
+                <p class="mb-0">الخدمات الموثقة</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center bg-info text-white">
+            <div class="card-body">
+                <h2>{{ user.date_joined|date:"Y" }}</h2>
+                <p class="mb-0">عضو منذ</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services List -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">خدماتي</h3>
+            </div>
+            <div class="card-body">
+                {% if user_services %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>اسم الخدمة</th>
+                                    <th>التصنيف</th>
+                                    <th>الحالة</th>
+                                    <th>تاريخ الإضافة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for service in user_services %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ service.name }}</strong><br>
+                                        <small class="text-muted">{{ service.description|truncatewords:8 }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ service.category.name }}</span>
+                                    </td>
+                                    <td>
+                                        {% if service.is_verified %}
+                                            <span class="badge bg-success">✓ موثق</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">⏳ في انتظار التوثيق</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ service.created_at|date:"Y/m/d" }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="{% url 'services:edit_service' service.id %}" 
+                                               class="btn btn-outline-primary">
+                                                ✏️ تعديل
+                                            </a>
+                                            <a href="{% url 'services:delete_service' service.id %}" 
+                                               class="btn btn-outline-danger">
+                                                🗑️ حذف
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <div class="mb-3">
+                            <i class="display-1">📋</i>
+                        </div>
+                        <h4>لا توجد خدمات حالياً</h4>
+                        <p class="text-muted">ابدأ بإضافة خدمتك الأولى إلى الدليل</p>
+                        <a href="{% url 'services:add_service' %}" class="btn btn-primary">
+                            إضافة خدمة جديدة
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

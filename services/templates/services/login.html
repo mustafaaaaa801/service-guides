@@ -1,0 +1,59 @@
+{% extends 'services/base.html' %}
+
+{% block title %}تسجيل الدخول - دليل خدمات مدينة قارة{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <h2 class="card-title">تسجيل الدخول</h2>
+                    <p class="text-muted">ادخل إلى حسابك للوصول لخدماتك</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label">اسم المستخدم</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="username" 
+                               name="username" 
+                               required 
+                               dir="ltr"
+                               placeholder="أدخل اسم المستخدم">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">كلمة المرور</label>
+                        <input type="password" 
+                               class="form-control" 
+                               id="password" 
+                               name="password" 
+                               required 
+                               placeholder="أدخل كلمة المرور">
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            تسجيل الدخول
+                        </button>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                
+                <div class="text-center">
+                    <p class="mb-0">ليس لديك حساب؟</p>
+                    <a href="{% url 'services:register' %}" class="btn btn-outline-primary">
+                        إنشاء حساب جديد
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
